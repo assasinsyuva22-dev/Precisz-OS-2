@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Precisz OS v1.1</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="mobile-header">
+
+    <button class="menu-toggle"
+        onclick="toggleSidebar()">
+        ☰
+    </button>
+
+    <h2 id="mobile-brand-title">
+        🚀 Precisz OS
+    </h2>
+</header>
+
+<div class="sidebar-overlay"
+onclick="toggleSidebar()"></div>
+
+<div class="app-container">
+
+<aside class="sidebar"
+id="sidebar">
+
+<div class="brand">
+
+<h2>
+
+🚀 Precisz OS
+
+<span class="version">
+
+v1.1
+
+</span>
+
+</h2>
+
+</div>
+
+<nav class="nav-menu">
+
+<button class="nav-item active"
+onclick="switchTab('dashboard')">
+
+🏠 Dashboard
+
+</button>
+
+<button class="nav-item"
+onclick="switchTab('customers')">
+
+👥 Customers
+
+</button>
+
+<button class="nav-item"
+onclick="switchTab('orders')">
+
+📦 Orders
+
+</button>
+
+<button class="nav-item"
+onclick="switchTab('payments')">
+
+💳 Payments
+
+</button>
+
+<button class="nav-item"
+onclick="switchTab('leads')">
+
+📞 Lead Tracker
+
+</button>
+
+<button class="nav-item"
+onclick="switchTab('reports')">
+
+📊 Reports
+
+</button>
+
+<button class="nav-item"
+onclick="switchTab('settings')">
+
+⚙️ Settings
+
+</button>
+
+</nav>
+
+</aside>
+
+<main class="main-content">
+  <!-- ================= DASHBOARD ================= -->
+
+<section id="dashboard" class="tab-content active animate-fade">
+
+    <div class="tab-header">
+        <h1>Dashboard Summary</h1>
+    </div>
+
+    <div class="metrics-grid">
+
+        <div class="card card-accent-green">
+            <h3>Today's Revenue</h3>
+            <p id="dash-today-revenue">₹0.00</p>
+        </div>
+
+        <div class="card">
+            <h3>Active Orders</h3>
+            <p id="dash-active-orders">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Clients</h3>
+            <p id="dash-total-clients">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Today's Follow-ups</h3>
+            <p id="dash-today-followups">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Shops Visited</h3>
+            <p id="dash-shops-visited">0</p>
+        </div>
+
+        <div class="card card-accent-blue">
+            <h3>Monthly Revenue</h3>
+            <p id="dash-monthly-revenue">₹0.00</p>
+        </div>
+
+    </div>
+
+    <h2 class="sub-section-title">
+        Collections Overview
+    </h2>
+
+    <div class="metrics-grid">
+
+        <div class="card">
+            <h3>Today's Collection</h3>
+            <p id="dash-today-collection">₹0.00</p>
+        </div>
+
+        <div class="card">
+            <h3>Monthly Collection</h3>
+            <p id="dash-monthly-collection">₹0.00</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Revenue</h3>
+            <p id="dash-total-revenue">₹0.00</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= CUSTOMERS ================= -->
+
+<section id="customers" class="tab-content animate-fade">
+
+    <div class="section-header">
+
+        <h1>Customers Directory</h1>
+
+        <input
+            type="text"
+            id="customerSearch"
+            class="search-box"
+            placeholder="🔍 Search customer..."
+            onkeyup="searchCustomers()">
+
+        <button
+            class="btn-primary"
+            onclick="openModal('customerModal')">
+
+            + Add Customer
+
+        </button>
+
+    </div>
+
+    <!-- Desktop Table -->
+
+    <div class="table-container desktop-table">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Client</th>
+                    <th>Business</th>
+                    <th>Phone</th>
+                    <th>WhatsApp</th>
+                    <th>Business Type</th>
+                    <th>Address</th>
+                    <th>Meeting</th>
+                    <th>Status</th>
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="customer-table-body"></tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Mobile Cards -->
+
+    <div
+        id="customer-card-container"
+        class="mobile-card-list">
+
+    </div>
+
+</section>
+
+<!-- ================= ORDERS ================= -->
+
+<section id="orders" class="tab-content animate-fade">
+
+    <div class="section-header">
+
+        <h1>Order Management</h1>
+
+        <input
+            type="text"
+            id="orderSearch"
+            class="search-box"
+            placeholder="🔍 Search order..."
+            onkeyup="searchOrders()">
+
+        <button
+            class="btn-primary"
+            onclick="openModal('orderModal')">
+
+            + New Order
+
+        </button>
+
+    </div>
+
+    <div class="table-container desktop-table">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Order ID</th>
+                    <th>Client</th>
+                    <th>Service</th>
+                    <th>Amount</th>
+                    <th>Advance</th>
+                    <th>Remaining</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="order-table-body"></tbody>
+
+        </table>
+
+    </div>
+
+    <div
+        id="order-card-container"
+        class="mobile-card-list">
+
+    </div>
+
+</section>
+<!-- ================= PAYMENTS ================= -->
+
+<section id="payments" class="tab-content animate-fade">
+
+<div class="section-header">
+
+<h1>Payment Logs</h1>
+
+<input
+type="text"
+id="paymentSearch"
+class="search-box"
+placeholder="🔍 Search payment..."
+onkeyup="searchPayments()">
+
+<button
+class="btn-primary"
+onclick="openModal('paymentModal')">
+
++ Record Payment
+
+</button>
+
+</div>
+
+<div class="table-container desktop-table">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Invoice</th>
+<th>Client</th>
+<th>Amount</th>
+<th>Date</th>
+<th>Method</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="payment-table-body"></tbody>
+
+</table>
+
+</div>
+
+<div
+id="payment-card-container"
+class="mobile-card-list">
+
+</div>
+
+</section>
+
+<!-- ================= LEADS ================= -->
+
+<section id="leads" class="tab-content animate-fade">
+
+<div class="section-header">
+
+<h1>Lead Tracker</h1>
+
+<input
+type="text"
+id="leadSearch"
+class="search-box"
+placeholder="🔍 Search lead..."
+onkeyup="searchLeads()">
+
+<button
+class="btn-primary"
+onclick="openModal('leadModal')">
+
++ Log Visit
+
+</button>
+
+</div>
+
+<div class="table-container desktop-table">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Shop</th>
+<th>Owner</th>
+<th>Phone</th>
+<th>Business</th>
+<th>Visited</th>
+<th>Follow-up</th>
+<th>Notes</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="lead-table-body"></tbody>
+
+</table>
+
+</div>
+
+<div
+id="lead-card-container"
+class="mobile-card-list">
+
+</div>
+
+</section>
+
+<!-- ================= REPORTS ================= -->
+
+<section id="reports"
+class="tab-content">
+
+<h1>Business Reports</h1>
+
+<div class="metrics-grid">
+
+<div class="card">
+
+<h3>Total Revenue</h3>
+
+<p id="rep-revenue">
+
+₹0.00
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Net Profit</h3>
+
+<p id="rep-profit">
+
+₹0.00
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Lead Conversion</h3>
+
+<p id="rep-conversion">
+
+0%
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= SETTINGS ================= -->
+
+<section
+id="settings"
+class="tab-content">
+
+<h1>Settings</h1>
+
+<div class="card">
+
+<h2>
+
+📱 App Info
+
+</h2>
+
+<br>
+
+<p>
+
+<b>App Built By</b>
+
+<br>
+
+Yuvaraj
+
+</p>
+
+<br>
+
+<p>
+
+<b>Founder Of</b>
+
+<br>
+
+Precisz
+
+</p>
+
+<br>
+
+<p>
+
+<b>Version</b>
+
+<br>
+
+v1.1
+
+</p>
+
+<br>
+
+<p>
+
+<b>Developed By</b>
+
+<br>
+
+Precisz Analytics and Technology
+
+</p>
+
+<br>
+
+<p>
+
+© 2026 Precisz Analytics and Technology.
+
+<br>
+
+All Rights Reserved.
+
+</p>
+
+</div>
+
+<br>
+
+<div class="card">
+
+<h2>
+
+💾 Data Management
+
+</h2>
+
+<br>
+
+<button
+class="btn-secondary"
+onclick="exportData()">
+
+📤 Export Data
+
+</button>
+
+<br><br>
+
+<button
+class="btn-secondary">
+
+💾 Backup Data
+
+</button>
+
+<br><br>
+
+<button
+class="btn-danger"
+onclick="clearAllData()">
+
+⚠ Reset All Data
+
+</button>
+
+</div>
+
+</section>
+
+<!-- Customer Modal -->
+<div id="customerModal" class="modal">
+<div class="modal-content">
+<h2>Add Customer</h2>
+<form id="customerForm">
+<input type="text" placeholder="Client Name" required>
+<input type="text" placeholder="Business Name" required>
+<input type="tel" placeholder="Phone">
+<input type="tel" placeholder="WhatsApp">
+<input type="text" placeholder="Business Type">
+<input type="text" placeholder="Address">
+<input type="date">
+<select>
+<option>New Lead</option>
+<option>Interested</option>
+<option>Demo</option>
+<option>Client</option>
+<option>Closed</option>
+</select>
+
+<div class="modal-actions">
+
+<button
+type="button"
+class="btn-secondary"
+onclick="closeModal('customerModal')">
+
+Cancel
+
+</button>
+
+<button
+type="submit"
+class="btn-primary">
+
+Save
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- Order Modal -->
+
+<div id="orderModal" class="modal">
+
+<div class="modal-content">
+
+<h2>Create Order</h2>
+
+<form id="orderForm">
+
+<input type="text" placeholder="Order ID">
+
+<input type="text" placeholder="Client">
+
+<input type="text" placeholder="Service">
+
+<input type="number" placeholder="Amount (₹)">
+
+<input type="number" placeholder="Advance (₹)">
+
+<input type="date">
+
+<select>
+
+<option>Pending</option>
+
+<option>In Progress</option>
+
+<option>Completed</option>
+
+</select>
+
+<div class="modal-actions">
+
+<button
+type="button"
+class="btn-secondary"
+onclick="closeModal('orderModal')">
+
+Cancel
+
+</button>
+
+<button
+type="submit"
+class="btn-primary">
+
+Save
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- Payment Modal -->
+
+<div id="paymentModal" class="modal">
+
+<div class="modal-content">
+
+<h2>Record Payment</h2>
+
+<form id="paymentForm">
+
+<input type="text" placeholder="Invoice">
+
+<input type="text" placeholder="Client">
+
+<input type="number" placeholder="Amount (₹)">
+
+<input type="date">
+
+<select>
+
+<option>Cash</option>
+
+<option>UPI</option>
+
+<option>Bank Transfer</option>
+
+<option>Card</option>
+
+</select>
+
+<div class="modal-actions">
+
+<button
+type="button"
+class="btn-secondary"
+onclick="closeModal('paymentModal')">
+
+Cancel
+
+</button>
+
+<button
+type="submit"
+class="btn-primary">
+
+Save
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- Lead Modal -->
+
+<div id="leadModal" class="modal">
+
+<div class="modal-content">
+
+<h2>Log Visit</h2>
+
+<form id="leadForm">
+
+<input type="text" placeholder="Shop Name">
+
+<input type="text" placeholder="Owner">
+
+<input type="tel" placeholder="Phone">
+
+<input type="text" placeholder="Business">
+
+<input type="date">
+
+<input type="date">
+
+<textarea placeholder="Notes"></textarea>
+
+<div class="modal-actions">
+
+<button
+type="button"
+class="btn-secondary"
+onclick="closeModal('leadModal')">
+
+Cancel
+
+</button>
+
+<button
+type="submit"
+class="btn-primary">
+
+Save
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
